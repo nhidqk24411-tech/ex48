@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RegisterForm</title>
+    <style>
+        body {
+            background-color:lightskyblue;
+            font-family:'Times New Roman', Times, serif
+        }
+
+        h2 {
+            text-align: center;
+        }
+        
+        .img {
+            text-align: center;
+        }
+
+        .container {
+            width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid;
+        }
+
+        .style {
+            text-align: center;
+        }
+
+        form label {
+            display: inline-block;
+            width: 200px;
+            margin-top: 5px;
+            vertical-align: middle;
+        }
+
+        textarea {
+            width: 600px;
+            height: 100px;
+            margin-left: 10px;
+            display: inline-block;
+        }
+
+        input[type="text"], input[type="date"], select {
+            width: 100px;
+            margin-bottom: 5px;
+            margin-left: 10px;
+        }
+
+        #zip {
+            width: 60px;
+        }
+        #state {
+            width: 40px; /* Điều chỉnh lại width cho Zip và State */
+        }
+
+        .btn-group {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        hr {
+            margin: 15px 0;
+            border-top: 1px solid;
+        }
+
+        .radio-group, .checkbox-group {
+            display: inline-block;
+            margin-left: 10px; 
+            width: 600px;
+            vertical-align: top;       
+        }
+
+        .radio-col, .check-col {
+            display: inline-block;
+            width: 230px;
+            vertical-align: top;
+        }
+
+        .form-row {
+            display: flex;             
+            align-items: flex-start;    
+            margin-bottom: 10px;
+        }
+
+        .comment-row {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 10px;
+        }
+
+        .comment-row label {
+            width: 200px;
+            margin-top: 5px;
+        }
+
+        .comment-row textarea {
+            width: 600px;
+            height: 100px;
+            margin-left: 10px;
+        }
+    </style>
+
+    <script>
+        function registerAlert() {
+            alert("Đăng ký thành công!");
+        }
+
+        function clearForm() {
+            if (confirm("Bạn có chắc muốn xóa toàn bộ dữ liệu không?")) {
+                document.getElementById("RegisterForm").reset();
+            }
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+<!-- Ảnh tiêu đề -->
+    <div class="img">
+        <img src="../bai_48/img_48/Jackson.gif" 
+             alt="Jackson">
+    </div>
+<!-- Form -->
+    <div>
+        <h2>Registration Form</h2>
+        <p class="style">Register your Jackson Electronics product here</p>
+        
+        <form id="RegisterForm">
+            <label for="fname">First Name:</label>
+            <input type="text" id="fname" name="fname">
+            <label for="lname">Last Name:</label>
+            <input type="text" id="lname" name="lname"><br>
+
+            <label for="addr1">Address#1:</label>
+            <input type="text" id="addr1" name="addr1"><br>
+
+            <label for="addr2">Address#2:</label>
+            <input type="text" id="addr2" name="addr2"><br>
+
+            <label for="city">City:</label>
+            <input type="text" id="city" name="city">
+            <label for="state">State:</label>
+            <input type="text" id="state" name="state">
+            <label for="zip">Zip:</label>
+            <input type="text" id="zip" name="zip"><br>
+
+            <label for="country">Country:</label>
+            <input type="text" id="country" name="country" value="United States">
+        
+        <hr>
+
+            <label for="prod">Product:</label>
+                <select name="prod" id="prod">
+                    <option>ScanMaster</option>
+                    <option>PowerSound</option>
+                    <option>VisionCam</option>
+                </select><br>
+
+            <label for="date_pur">Date Purchased:</label>
+            <input type="date" id="date_pur" name="date_pur"><br>
+
+            <label for="serial">Serial#:</label>
+            <input type="text" id="serial" name="serial"><br>
+
+            <label>Used for:</label>
+            <div class="radio-group">
+                <div class="radio-col">
+                    <input type="radio" name="usedfor" value="Home"> Home<br>
+                    <input type="radio" name="usedfor" value="Business"> Business<br>
+                    <input type="radio" name="usedfor" value="Government"> Government
+                </div>
+                <div class="radio-col">
+                    <input type="radio" name="usedfor" value="Educational"> Educational Institution<br>
+                    <input type="radio" name="usedfor" value="Other"> Other
+                </div>
+            </div><br>
+
+            <label>System (check all that apply):</label>
+            <div class="checkbox-group">
+                <div class="check-col">
+                    <input type="checkbox" name="sys" value="Windows"> Windows<br>
+                    <input type="checkbox" name="sys" value="Macintosh"> Macintosh
+                </div>
+                <div class="check-col">
+                    <input type="checkbox" name="sys" value="UNIX"> UNIX<br>
+                    <input type="checkbox" name="sys" value="Other"> Other
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="comment-row">
+                <label>Comments?:</label>
+                <textarea name="cmt"></textarea>
+            </div>
+
+            <div class="btn-group">
+                <input type="button" value="Click to register" onclick="registerAlert()">
+                <input type="button" value="Click to cancel" onclick="clearForm()">
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
